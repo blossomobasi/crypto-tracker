@@ -45,7 +45,7 @@ const App = () => {
 			{/* Main Content */}
 			<main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 				{/* Search and Refresh Controls */}
-				{!loading && !error && <SearchBar onSearch={setSearchTerm} onRefresh={refresh} isRefreshing={loading} />}
+				{!loading && !error && <SearchBar onSearch={setSearchTerm} />}
 
 				{/* Loading State */}
 				{loading && <LoadingSpinner />}

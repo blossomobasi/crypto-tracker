@@ -1,15 +1,12 @@
 import { useState, ChangeEvent } from "react";
-import { FiRefreshCcw } from "react-icons/fi";
 import { IoSearch } from "react-icons/io5";
 import { LiaTimesSolid } from "react-icons/lia";
 
 interface SearchBarProps {
 	onSearch: (searchTerm: string) => void;
-	onRefresh: () => void;
-	isRefreshing?: boolean;
 }
 
-const SearchBar = ({ onSearch, onRefresh, isRefreshing = false }: SearchBarProps) => {
+const SearchBar = ({ onSearch }: SearchBarProps) => {
 	const [searchTerm, setSearchTerm] = useState<string>("");
 
 	const handleSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
@@ -45,14 +42,6 @@ const SearchBar = ({ onSearch, onRefresh, isRefreshing = false }: SearchBarProps
 					</button>
 				)}
 			</div>
-			<button
-				onClick={onRefresh}
-				disabled={isRefreshing}
-				className="flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium rounded-lg transition-colors duration-200 whitespace-nowrap"
-			>
-				<FiRefreshCcw className="h-5 w-5" />
-				Refresh
-			</button>
 		</div>
 	);
 };
